@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: veloxity343/gh-release-kit/.github/workflows/scan.yml@dee8c8c5f5fa6c4cbcd200b9c7a8dc0a1b6204a5
+    uses: veloxity343/gh-release-kit/.github/workflows/scan.yml@fe7920b46f3a8940b240e882b7c4aa778d48b6f2
     # Optional. Remove the # to choose the languages instead of finding them automatically.
     # with:
     #   languages: python, javascript-typescript

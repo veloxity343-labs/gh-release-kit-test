@@ -17,7 +17,7 @@ jobs:
   check:
     permissions:
       contents: read
-    uses: veloxity343/gh-release-kit/.github/workflows/check.yml@dee8c8c5f5fa6c4cbcd200b9c7a8dc0a1b6204a5
+    uses: veloxity343/gh-release-kit/.github/workflows/check.yml@fe7920b46f3a8940b240e882b7c4aa778d48b6f2
     # All optional. Remove the # from "with:" and from what you need.
     # with:
     #   type: node
