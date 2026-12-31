@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-31
+
 **Wrapped notes.** This sentence is wrapped in the changelog
 and should be one line on the release page.
 
