@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: write
       actions: write
-    uses: veloxity343/gh-release-kit/.github/workflows/prepare.yml@dee8c8c5f5fa6c4cbcd200b9c7a8dc0a1b6204a5
+    uses: veloxity343/gh-release-kit/.github/workflows/prepare.yml@fe7920b46f3a8940b240e882b7c4aa778d48b6f2
     with:
       version: ${{ inputs.version }}
       # working-directory: frontend
@@ -29,7 +29,7 @@ jobs:
     if: inputs.version == '' && github.event_name != 'pull_request'
     permissions:
       contents: write
-    uses: veloxity343/gh-release-kit/.github/workflows/release.yml@dee8c8c5f5fa6c4cbcd200b9c7a8dc0a1b6204a5
+    uses: veloxity343/gh-release-kit/.github/workflows/release.yml@fe7920b46f3a8940b240e882b7c4aa778d48b6f2
     # All optional. Remove the # from "with:" and from what you need.
     with:
     #   type: node
