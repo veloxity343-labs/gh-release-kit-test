@@ -1,0 +1,14 @@
+name: Retry
+
+on:
+  workflow_run:
+    workflows: [Release, Check]
+    types: [completed]
+
+jobs:
+  retry:
+    permissions:
+      contents: read
+      actions: write
+      checks: read
+    uses: veloxity343/gh-release-kit/.github/workflows/retry.yml@dee8c8c5f5fa6c4cbcd200b9c7a8dc0a1b6204a5

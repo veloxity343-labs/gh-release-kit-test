@@ -1,0 +1,29 @@
+name: Check
+
+on:
+  push:
+    branches: ["main"]
+    paths-ignore: ["**.md"] # changes to notes and guides don't need a check
+  pull_request:
+    paths-ignore: ["**.md"]
+
+# A newer push to a pull request cancels its older run. On the main branch every run finishes, so it's clear which
+# change broke something.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: veloxity343/gh-release-kit/.github/workflows/check.yml@dee8c8c5f5fa6c4cbcd200b9c7a8dc0a1b6204a5
+    # All optional. Remove the # from "with:" and from what you need.
+    # with:
+    #   type: node
+    #   test: npm run test:ci
+    #   build: npm run build
+    #   tool-version: "24"
+    #   systems: linux, windows, macos
+    #   working-directory: frontend
+    #   timeout: 120

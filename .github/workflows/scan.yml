@@ -1,0 +1,27 @@
+name: Scan
+
+on:
+  push:
+    branches: ["main"]
+    paths-ignore: ["**.md"] # changes to notes and guides don't need a scan
+  pull_request:
+    paths-ignore: ["**.md"]
+  schedule:
+    - cron: "23 5 * * 1" # Mondays, because new kinds of vulnerability turn up in code that hasn't changed
+
+# A newer push to a pull request cancels its older run. On the main branch every run finishes, so it's clear which
+# change broke something.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    permissions:
+      contents: read
+      security-events: write
+    uses: veloxity343/gh-release-kit/.github/workflows/scan.yml@dee8c8c5f5fa6c4cbcd200b9c7a8dc0a1b6204a5
+    # Optional. Remove the # to choose the languages instead of finding them automatically.
+    # with:
+    #   languages: python, javascript-typescript
+    #   private: true
